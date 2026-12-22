@@ -1,12 +1,10 @@
 // biome-ignore lint/correctness/noUnusedImports: Needed for JSX runtime
-import React from 'react'
-import type { HostComponent } from 'react-native'
+import React, { type ComponentProps } from 'react'
 import type { AsyncImageSource } from './AsyncImageSource'
 import { NativeNitroImage } from './NativeNitroImage'
 import { useImageLoader } from './useImageLoader'
 
-type ReactProps<T> = T extends HostComponent<infer P> ? P : never
-type NativeImageProps = ReactProps<typeof NativeNitroImage>
+type NativeImageProps = ComponentProps<typeof NativeNitroImage>
 
 export interface NitroImageProps extends Omit<NativeImageProps, 'image'> {
   image: AsyncImageSource
